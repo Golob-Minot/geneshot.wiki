@@ -12,3 +12,10 @@ When you are setting up Nextflow to use `geneshot`, you will need to answer the 
   - Where is my input data located?
   - Where do I want to store the results?
   - Where can I keep temporary data generated during the course of the workflow? (note: the `-work-dir` used during execution can be safely deleted once the workflow has completely finished).
+
+Once you have everything installed, perform a quick test by running:
+```
+nextflow run jgolob/geneshot --help
+```
+
+You should see a helpful message describing all of the options needed for [[Running Geneshot|Running-Geneshot]]
