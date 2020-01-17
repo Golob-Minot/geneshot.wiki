@@ -63,4 +63,4 @@ You will notice that the `nextflow run jgolob/nextflow ...` command is written a
  - *De novo* Assembly: The steps that `geneshot` takes to perform *de novo* assembly, identify microbial genes, and annotate those genes can be customized with a variety of [[assembly options|de-novo-assembly]]
  - Short Read Alignment: The steps that `geneshot` takes to align short WGS reads against the catalog of microbial genes and quantify abundance can be customized with a variety of [[alignment options|alignment-based-analysis]]
  - Grouping Genes: `geneshot` greatly enhances the efficiency of gene-level metagenomic analysis by grouping genes by co-abundance, and the used can [[customize the parameters used for exhaustive linkage clustering|co-abundant-gene-clustering]]
- - Statistical Analysis: The user has the option to perform streamlined statistical analysis within the `geneshot` pipeline [[using the `--formula` flag|statistical-analysis]]
+ - Statistical Analysis: The user has the option to perform streamlined statistical analysis within the `geneshot` pipeline [[using the --formula flag|statistical-analysis]]
