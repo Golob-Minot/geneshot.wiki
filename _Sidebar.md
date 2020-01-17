@@ -1,6 +1,7 @@
 [Home](https://github.com/jgolob/geneshot/wiki)
 
  - [Getting Started](getting-started)
+ - [De novo vs. Reference-Based Analysis](analysis-modes)
  - [Running Geneshot](running-geneshot)
      - [Preprocessing WGS Data](preprocessing-wgs-data)
      - [_De novo_ Assembly](de-novo-assembly)
