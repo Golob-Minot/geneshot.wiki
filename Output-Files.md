@@ -2,6 +2,7 @@ All output files will be written to the folder specified by `--output`.
 
  - `qc/`: If the `--savereads` flag is used, all of the preprocessed WGS FASTQ files will be written to this folder.
  - `assembly/<specimen>/`: Folder for each specimen containing the contigs, scaffolds, gene annotations, and logs produced during _de novo_ assembly.
+ - `assembly/gene.assembly.metrics.csv.gz`: CSV with information on every gene assembled from every sample, including the contig, position, sequencing depth, and GC content.
  - `ref/genes.fasta.gz`: All deduplicated gene sequences, in GZIP compressed FASTA format.
  - `ref/genes.alleles.tsv.gz`: TSV describing which alleles were grouped together to form deduplicated genes, using the indicated percent identity threshold.
  - `ref/genes.dmnd`: DIAMOND reference database for all of the deduplicated gene sequences.
