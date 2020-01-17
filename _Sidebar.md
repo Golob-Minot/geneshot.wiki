@@ -7,3 +7,4 @@
      - [Alignment-Based Analysis](alignment-based-analysis)
      - [Co-Abundant Gene Clustering](co-abundant-gene-clustering)
      - [Statistical Analysis](statistical-analysis)
+ - [Nextflow Configuration](nextflow-configuration-file)
