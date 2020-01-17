@@ -14,6 +14,8 @@ For example, let us consider a manifest CSV which contains the following informa
 
 In this experiment we have obtained multiple microbiome samples from multiple participants. Each participant has some samples from times when they experienced some transient disease process. The Bristol score has also been recorded for each sample.
 
+It is recommended that binary variables are coded as 0 / 1, categorical variables are coded as strings, and that continuous variables are coded as floats.
+
 This is one particular experimental design used for illustrative purposes, and likely does not fit your experiment.
 
 In order to enable the statistical analysis, use the --formula flag. This formula will be used to run [Corncob](https://github.com/bryandmartin/corncob) on each CAG individually, testing for association with those features described in the manifest.
