@@ -1,1 +1,1 @@
-blank
+stub
