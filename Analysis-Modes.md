@@ -10,4 +10,4 @@ At both of the extreme ends of the spectrum, it may be worthwhile to use a pre-g
   - Large number of very deeply sequenced samples (i.e. over 30M reads per sample)
   - Any number of very shallowly sequenced samples (i.e. under 5M reads per sample)
 
-You can use the `--gene_catalog` flag to pass in a gzipped FASTA of deduplicated reference gene sequences. The help text for the tool will also provide a path to a useful example generated from a large number of microbiome samples. You can also use the `ref/genes.fasta.gz` file output by `geneshot` as the reference for a subsequent run with new datasets (keeping the caveats of biological interpretation in mind).
+You can use the `--gene_fasta` flag to pass in a gzipped FASTA of deduplicated reference gene sequences. The help text for the tool will also provide a path to a useful example generated from a large number of microbiome samples. You can also use the `ref/genes.fasta.gz` file output by `geneshot` as the reference for a subsequent run with new datasets (keeping the caveats of biological interpretation in mind).
