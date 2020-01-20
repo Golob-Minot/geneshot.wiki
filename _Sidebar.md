@@ -11,3 +11,5 @@
  - [Output Files](output-files)
  - [Nextflow Configuration](nextflow-configuration-file)
      - [Useful Options](useful-options)
+ - Helpful Scripts:
+     - [Download FASTQ from SRA](download-from-SRA)
