@@ -8,8 +8,10 @@
      - [Alignment-Based Analysis](alignment-based-analysis)
      - [Co-Abundant Gene Clustering](co-abundant-gene-clustering)
      - [Statistical Analysis](statistical-analysis)
+     - [Whole Genome Alignment](whole-genome-alignment)
  - [Output Files](output-files)
  - [Nextflow Configuration](nextflow-configuration-file)
      - [Useful Options](useful-options)
  - Helpful Scripts:
      - [Download FASTQ from SRA](download-from-SRA)
+     - [Download Whole Microbial Genes](download-whole-genomes)
