@@ -14,4 +14,4 @@
      - [Useful Options](useful-options)
  - Helpful Scripts:
      - [Download FASTQ from SRA](download-from-SRA)
-     - [Download Whole Microbial Genes](download-whole-genomes)
+     - [Download Whole Microbial Genomes](download-whole-genomes)
