@@ -31,9 +31,20 @@ A two column CSV describing which genes were grouped into which samples will be 
 
 ### Gene Abundance
 
-Abundance of every gene in every sample in [feather format](https://blog.rstudio.com/2016/03/29/feather/) will be written to `abund/gene.abund.feather`. This table will be available in `results.hdf5` under `/abund/gene`. Abundances are calculated as the depth of sequencing for each individual gene, divided by the sum of all depths of sequencing for every gene detected in a sample.
+Abundance of every gene in every sample in [feather format](https://blog.rstudio.com/2016/03/29/feather/) will be written to `abund/gene.abund.feather`. This table will be available in `results.hdf5` under `/abund/gene/wide`. Abundances are calculated as the depth of sequencing for each individual gene, divided by the sum of all depths of sequencing for every gene detected in a sample.
 
-Abundance of every CAG in every sample in [feather format](https://blog.rstudio.com/2016/03/29/feather/) will be written to `abund/CAG.abund.feather`. This table will be available in `results.hdf5` under `/abund/cag`. Abundances are calculated as the sum of the gene-level abundances (above) over all of the genes contained in a given CAG.
+Abundance of every CAG in every sample in [feather format](https://blog.rstudio.com/2016/03/29/feather/) will be written to `abund/CAG.abund.feather`. This table will be available in `results.hdf5` under `/abund/cag/wide`. Abundances are calculated as the sum of the gene-level abundances (above) over all of the genes contained in a given CAG.
+
+A more complete description of the detection of every gene in every sample can be found in the JSON files output by FAMLI, which will be written to `/abund/details` with a single file per specimen. In addition, this data will be aggregated into a single table in `results.hdf5` under '/abund/gene/long`. Here is an example of the information found in that table:
+
+| coverage | depth | id | length | nreads | std | specimen |
+|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |
+| 1.0 | 3.42 | Mock__2_NODE_12649_length_209_cov_2.454545_1 | 69 | 6 | 0.97 | Mock__1 |
+| 1.0 | 2.48 | Mock__1_NODE_9620_length_240_cov_2.054054_1 | 79 | 4 | 0.85 | Mock__1 |
+| 0.66 | 2.28 | Mock__4_NODE_3651_length_340_cov_1.985965_1 | 86 | 4 | 1.78 | Mock__1 |
+| 0.64 | 1.28 | Mock__3_NODE_10136_length_235_cov_3.166667_1 | 78 | 2 | 0.96 | Mock__1 |
+| 1.0 | 5.69 | Mock__1_NODE_6010_length_280_cov_3.377778_2 | 32 | 6 | 0.73 | Mock__1 |
+
 
 ### Annotations
 
