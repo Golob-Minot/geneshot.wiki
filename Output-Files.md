@@ -29,11 +29,41 @@ The DIAMOND reference database for all of the deduplicated gene sequences will b
 
 A two column CSV describing which genes were grouped into which samples will be written to `ref/CAGs.csv.gz`. Columns are `CAG` and `gene`, with one row per gene. It will also be available in `results.hdf5` under `/annot/gene/cag`.
 
+Example:
+
+| CAG | gene |
+|  ---  |  ---  |
+| 0 | Mock__1_NODE_7510_length_263_cov_1.826923_1 |
+| 0 | Mock__3_NODE_6989_length_270_cov_1.767442_1 |
+| 0 | Mock__1_NODE_8655_length_250_cov_2.646154_1 |
+| 0 | Mock__2_NODE_6791_length_271_cov_1.759259_1 |
+| 0 | Mock__3_NODE_211_length_709_cov_5.498471_1 |
+
 ### Gene Abundance
 
 Abundance of every gene in every sample in [feather format](https://blog.rstudio.com/2016/03/29/feather/) will be written to `abund/gene.abund.feather`. This table will be available in `results.hdf5` under `/abund/gene/wide`. Abundances are calculated as the depth of sequencing for each individual gene, divided by the sum of all depths of sequencing for every gene detected in a sample.
 
+Example:
+
+| index | Mock__1 | Mock__2 | Mock__4 | Mock__3 |
+|  ---  |  ---  |  ---  |  ---  |  ---  |
+| Mock__4_NODE_7717_length_262_cov_2.753623_1 | 0E+002 | 2E-052 | 6E-052 | 5E-052 |
+| Mock__2_NODE_3808_length_333_cov_2.330935_1 | 4E-052 | 3E-052 | 0E+002 | 4E-052 |
+| Mock__2_NODE_12408_length_211_cov_2.435897_1 | 6E-052 | 5E-052 | 0E+002 | 0E+002 |
+| Mock__1_NODE_7309_length_265_cov_1.809524_1 | 4E-052 | 3E-052 | 0E+002 | 3E-052 |
+| Mock__1_NODE_11183_length_224_cov_2.071006_1 | 4E-052 | 2E-052 | 3E-052 | 2E-052 |
+
 Abundance of every CAG in every sample in [feather format](https://blog.rstudio.com/2016/03/29/feather/) will be written to `abund/CAG.abund.feather`. This table will be available in `results.hdf5` under `/abund/cag/wide`. Abundances are calculated as the sum of the gene-level abundances (above) over all of the genes contained in a given CAG.
+
+Example:
+
+| CAG | Mock__1 | Mock__2 | Mock__4 | Mock__3 |
+|  ---  |  ---  |  ---  |  ---  |  ---  |
+| 0.0 | 0.08 | 0.12 | 0.12 | 0.11 |
+| 1.0 | 0.08 | 0.07 | 0.02 | 0.1 |
+| 2.0 | 0.09 | 0.01 | 0.0 | 0.0 |
+| 3.0 | 0.0 | 0.08 | 0.02 | 0.05 |
+| 4.0 | 0.01 | 0.04 | 0.08 | 0.01 |
 
 A more complete description of the detection of every gene in every sample can be found in the JSON files output by FAMLI, which will be written to `/abund/details` with a single file per specimen. In addition, this data will be aggregated into a single table in `results.hdf5` under '/abund/gene/long`. Here is an example of the information found in that table:
 
