@@ -1,4 +1,11 @@
-All output files will be written to the folder specified by `--output`.
+Once you've run Geneshot, you will want to look at the results. Because Geneshot runs many different types of analyses, you may have to consult this documentation in order to find the element of the results which is most important for your application.
+
+All of the individual aspects of the results can be found in two formats:
+
+  - A compressed text file in the output directory specified by `--output`
+  - A table in the `results.hdf5` file written to the output directory
+
+NOTE: The file format [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) is used to collect all of the results because of its flexible support for combining multiple tabular datasets into a single data object. We have found that the most convenient way to read and write this data format is with the [Python/Pandas library](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_hdf.html#pandas.read_hdf).
 
  - `qc/`: If the `--savereads` flag is used, all of the preprocessed WGS FASTQ files will be written to this folder.
  - `assembly/<specimen>/`: Folder for each specimen containing the contigs, scaffolds, gene annotations, and logs produced during _de novo_ assembly.
