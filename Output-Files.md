@@ -105,3 +105,13 @@ The functional assignment for each gene (eggNOG output) in TSV format will be wr
 ### Statistical Analysis
 
 A CSV with the Corncob results for this dataset will be written to `stats/corncob.results.csv`. It will also be available in `results.hdf5` under `/stats/cag/corncob`.
+
+Example:
+
+| parameter | type | value | CAG |
+|  ---  |  ---  |  ---  |  ---  |
+| mu.(Intercept) | estimate | -1.5722784150839353 | 0 |
+| mu.label1 | estimate | -0.2687179385894458 | 0 |
+| mu.label2 | estimate | -0.17127772136300107 | 0 |
+| phi.(Intercept) | estimate | -6.573817086548077 | 0 |
+| mu.(Intercept) | std_error | 0.15771708448454666 | 0 |
