@@ -17,6 +17,16 @@ All of the contigs, scaffolds, gene annotations, and logs produced during _de no
 
 A CSV with information on every protein-coding sequence assembled from every sample (operationally termed 'alleles'), including the contig, position, sequencing depth, and GC content will be written to `assembly/allele.assembly.metrics.csv.gz`. This table will also be available in `results.hdf5` under `/abund/allele/assembly`.
 
+Example: 
+
+| contig_depth | contig_length | contig_num | details | gc | gene_name | gene_num | specimen | start | stop | strand |
+|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |
+| 22.380753 | 4357.0 | 1 | ID=1_1;partial=10;start_type=Edge;rbs_motif=None;rbs_spacer=None;gc_cont=0.287 | 0.287 | 1_length_4357_cov_22.380753_1 | 1 | Mock__2 | 1 | 1338 | 1 |
+| 22.380753 | 4357.0 | 1 | ID=1_2;partial=00;start_type=ATG;rbs_motif=AGGAG;rbs_spacer=5-10bp;gc_cont=0.302 | 0.302 | 1_length_4357_cov_22.380753_2 | 2 | Mock__2 | 1524 | 2765 | 1 |
+| 22.380753 | 4357.0 | 1 | ID=1_3;partial=00;start_type=ATG;rbs_motif=AGGAG;rbs_spacer=5-10bp;gc_cont=0.265 | 0.265 | 1_length_4357_cov_22.380753_3 | 3 | Mock__2 | 2951 | 3052 | 1 |
+| 22.380753 | 4357.0 | 1 | ID=1_4;partial=00;start_type=ATG;rbs_motif=AGGAG;rbs_spacer=5-10bp;gc_cont=0.322 | 0.322 | 1_length_4357_cov_22.380753_4 | 4 | Mock__2 | 3292 | 4236 | 1 |
+| 16.069435000000002 | 4318.0 | 2 | ID=2_1;partial=00;start_type=ATG;rbs_motif=GGAG/GAGG;rbs_spacer=5-10bp;gc_cont=0.361 | 0.361 | 2_length_4318_cov_16.069435_1 | 1 | Mock__2 | 212 | 856 | 1 |
+
 ### Gene Catalog
 
 All deduplicated gene sequences are written to `ref/genes.fasta.gz` in GZIP compressed FASTA format.
