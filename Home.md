@@ -4,4 +4,6 @@ Geneshot is a tool which allows researchers to analyze Whole-Genome Shotgun (WGS
 
 [[Getting Started with Geneshot|getting-started]]
 
+[[Reading Geneshot Results|output-format]]
+
 **NOTE:** This documentation is describing the code currently located on the `denovo_cags` branch. When that code is merged into `master`, this notice will be deleted from the wiki.
