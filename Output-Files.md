@@ -33,6 +33,16 @@ All deduplicated gene sequences are written to `ref/genes.fasta.gz` in GZIP comp
 
 A table in TSV format describing which alleles were grouped together to form deduplicated genes, using the indicated percent identity threshold, will be written to `ref/genes.alleles.tsv.gz`. It will also be available in `results.hdf5` under `/annot/allele/gene`.
 
+Example:
+
+| gene | allele |
+|  ---  |  ---  |
+| Mock__4_NODE_1_length_4168_cov_15.434476_1 | Mock__4_NODE_1_length_4168_cov_15.434476_1 |
+| Mock__4_NODE_1_length_4168_cov_15.434476_1 | Mock__2_NODE_2_length_4318_cov_16.069435_1 |
+| Mock__4_NODE_1_length_4168_cov_15.434476_1 | Mock__3_NODE_2_length_4301_cov_15.401319_1 |
+| Mock__4_NODE_1_length_4168_cov_15.434476_1 | Mock__1_NODE_2_length_4150_cov_16.511355_1 |
+| Mock__4_NODE_1_length_4168_cov_15.434476_2 | Mock__4_NODE_1_length_4168_cov_15.434476_2 |
+
 The DIAMOND reference database for all of the deduplicated gene sequences will be written to `ref/genes.dmnd`.
 
 ### Co-Abundant Gene Groups (CAGs)
