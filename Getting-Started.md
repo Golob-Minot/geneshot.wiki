@@ -1,4 +1,4 @@
-The analysis software provided in this repository is implemented in the open-source workflow management software tool [Nextflow](http://nextflow.io/). Please follow the instructions provided by that community to install Nextflow appropriately for your computational resources (laptop, HPC, cloud, etc.). With that installation in place, Geneshot can be run with the base command `nextflow run jgolob/geneshot <ARGS>`, filling in the arguments as described in the remainder of this documentation.
+The analysis software provided in this repository is implemented in the open-source workflow management software tool [Nextflow](http://nextflow.io/). Please follow the instructions provided by that community to install Nextflow appropriately for your computational resources (laptop, HPC, cloud, etc.). With that installation in place, Geneshot can be run with the base command `nextflow run Golob-Minot/geneshot <ARGS>`, filling in the arguments as described in the remainder of this documentation.
 
 Here are some links which should help you getting started with Nextflow:
 
@@ -15,7 +15,7 @@ When you are setting up Nextflow to use `geneshot`, you will need to answer the 
 
 Once you have everything installed, perform a quick test by running:
 ```
-nextflow run jgolob/geneshot --help
+nextflow run Golob-Minot/geneshot --help
 ```
 
 You should see a helpful message describing all of the options needed for [[Running Geneshot|Running-Geneshot]]
