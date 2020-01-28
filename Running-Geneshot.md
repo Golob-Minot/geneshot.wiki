@@ -30,7 +30,7 @@ Presumably, you have some additional information about each of the biological sa
 
 ### Running `geneshot` with additional options
 
-Every piece of information that you want to provide to `geneshot` will be in the form of 'flags' which are added to the `nextflow run jgolob/geneshot` command. For example, to add a manifest file using the `--manifest` flag, we would use the command `nextflow run jgolob/geneshot --manifest PATH_TO_MANIFEST.csv`. 
+Every piece of information that you want to provide to `geneshot` will be in the form of 'flags' which are added to the `nextflow run Golob-Minot/geneshot` command. For example, to add a manifest file using the `--manifest` flag, we would use the command `nextflow run Golob-Minot/geneshot --manifest PATH_TO_MANIFEST.csv`. 
 
 In practice, you will likely end up specifying a large handful of flags with running `geneshot`. For good record keeping, we recommend that you make a small BASH script (typically named `run.sh`) in the folder used for your analysis which contains the command you use to run `geneshot`. That way you don't have to remember all of the flags you used to re-run an analysis, you can just re-run `run.sh`.
 
@@ -39,7 +39,7 @@ A small example run script might look like:
 ```
 nextflow \
     run \
-    jgolob/geneshot \
+    Golob-Minot/geneshot \
         --manifest microbiome_expt_1.csv \
         --output output/ \
         -w work/ \
@@ -53,7 +53,7 @@ bash run.sh
 
 #### BASH Script Gottchas
 
-You will notice that the `nextflow run jgolob/nextflow ...` command is written across multiple lines in the BASH script above. This is enabled by the escape character (`\`), which instructs the BASH interpreter to ignore whatever character comes next. In this case, the escape character is escaping a newline, and so BASH treats the entire block of code as a single line. Note that if there were a space *after* the escape, this would fail. So if you are emulating the multi-line format seen above, make sure that you don't include any spaces after the `\`.
+You will notice that the `nextflow run Golob-Minot/nextflow ...` command is written across multiple lines in the BASH script above. This is enabled by the escape character (`\`), which instructs the BASH interpreter to ignore whatever character comes next. In this case, the escape character is escaping a newline, and so BASH treats the entire block of code as a single line. Note that if there were a space *after* the escape, this would fail. So if you are emulating the multi-line format seen above, make sure that you don't include any spaces after the `\`.
 
 ### Analysis Options
 
