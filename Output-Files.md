@@ -13,6 +13,20 @@ NOTE: The file format [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) 
 
 If the `--savereads` flag is used, all of the preprocessed WGS FASTQ files will be written to the `qc/` folder.
 
+### Read Numbers
+
+The number of paired-end reads per sample (2X the number of read pairs, to be explicit), as well as the number of paired-end reads which successfully align against the gene catalog, will be written to `/summary/readcount` in the output HDF store.
+
+Example:
+
+| specimen | n_reads | aligned_reads |
+|  ---  |  ---  |  ---  |
+| Mock__14 | 8252 | 6903 |
+| Mock__13 | 2492 | 2065 |
+| Mock__12 | 876 | 775 |
+| Mock__11 | 8076 | 6740 |
+| Mock__15 | 8952 | 7517 |
+
 ### _De novo_ Assembly
 
 All of the contigs, scaffolds, gene annotations, and logs produced during _de novo_ assembly for each specimen will be found in the `assembly/<specimen>/` folder.
