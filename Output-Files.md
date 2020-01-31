@@ -3,7 +3,7 @@ Once you've run Geneshot, you will want to look at the results. Because Geneshot
 Many of the individual aspects of the results can be found in two formats:
 
   - A compressed text file in the output directory specified by `--output`
-  - A table in the `results.hdf5` file written to the output directory
+  - A table in the `${output_prefix}.full.hdf5` output file written to, with the file name specified by `--output_prefix`
 
 NOTE: The file format [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) is used to collect all of the results because of its flexible support for combining multiple tabular datasets into a single data object. We have found that the most convenient way to read and write this data format is with the [Python/Pandas library](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_hdf.html#pandas.read_hdf).
 
@@ -135,3 +135,11 @@ Example:
 | mu.label2 | estimate | -0.17127772136300107 | 0 |
 | phi.(Intercept) | estimate | -6.573817086548077 | 0 |
 | mu.(Intercept) | std_error | 0.15771708448454666 | 0 |
+
+### Summary HDF
+
+In addition to the full set of results found in the `${output_prefix}.full.hdf5` HDF store, we will also make a smaller summary file: `${output_prefix}.summary.hdf5`. This will contain a subset of the data found in the full HDF store:
+* Manifest table provided by the user: `/manifest`
+* Abundance of every CAG in every sample: `/abund/cag/wide`
+* Summary of all annotations available for each gene: `/annot/gene/all`
+* Table with statistical analysis results: `/stats/cag/corncob`
