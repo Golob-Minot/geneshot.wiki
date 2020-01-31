@@ -100,6 +100,16 @@ A more complete description of the detection of every gene in every sample can b
 
 The taxonomic assignment for each gene (DIAMOND output in taxonomic assignment mode) in TSV format will be written to `annot/genes.tax.aln.gz`. It will also be available in `results.hdf5` under `/annot/gene/tax`.
 
+Example:
+
+| gene | tax_id | evalue |
+|  ---  |  ---  |  ---  |
+| Mock__13_NODE_19_length_684_cov_3.917329_1 | 1224 | 8.8e-21 |
+| Mock__13_NODE_80_length_217_cov_2.308642_1 | 562 | 1.3e-29 |
+| Mock__13_NODE_82_length_215_cov_4.750000_1 | 2608889 | 1.2e-10 |
+| Mock__13_NODE_16_length_757_cov_4.584046_2 | 543 | 3.2e-51 |
+| Mock__13_NODE_29_length_514_cov_2.932462_1 | 1236 | 4.8e-17 |
+
 The functional assignment for each gene (eggNOG output) in TSV format will be written to `annot/genes.emapper.annotations.gz`. It will also be available in `results.hdf5` under `/annot/gene/eggnog`.
 
 Example:
