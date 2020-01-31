@@ -5,6 +5,8 @@ Many of the individual aspects of the results can be found in two formats:
   - A compressed text file in the output directory specified by `--output`
   - A table in the `${output_prefix}.full.hdf5` output file written to, with the file name specified by `--output_prefix`
 
+A subset of tables will also be included in a smaller summary of the results: `${output_prefix}.summary.hdf5`
+
 NOTE: The file format [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) is used to collect all of the results because of its flexible support for combining multiple tabular datasets into a single data object. We have found that the most convenient way to read and write this data format is with the [Python/Pandas library](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_hdf.html#pandas.read_hdf).
 
 ### Preprocessing
