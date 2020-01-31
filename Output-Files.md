@@ -156,6 +156,7 @@ Example:
 
 In addition to the full set of results found in the `${output_prefix}.full.hdf5` HDF store, we will also make a smaller summary file: `${output_prefix}.summary.hdf5`. This will contain a subset of the data found in the full HDF store:
 * Manifest table provided by the user: `/manifest`
+* Number of reads per sample: `/summary/readcount`
 * Abundance of every CAG in every sample: `/abund/cag/wide`
 * Summary of all annotations available for each gene: `/annot/gene/all`
 * Table with statistical analysis results: `/stats/cag/corncob`
