@@ -102,6 +102,16 @@ The taxonomic assignment for each gene (DIAMOND output in taxonomic assignment m
 
 The functional assignment for each gene (eggNOG output) in TSV format will be written to `annot/genes.emapper.annotations.gz`. It will also be available in `results.hdf5` under `/annot/gene/eggnog`.
 
+Example:
+
+| query_name | seed_eggNOG_ortholog | seed_ortholog_evalue | seed_ortholog_score | best_tax_level | taxonomic scope | eggNOG OGs | COG Functional cat. | eggNOG free text desc. |
+|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |
+| Mock__12_NODE_1_length_5360_cov_15.598303_1 | 1453503.AU05_02695 | 6.3e-21 | 105.9 | Proteobacteria | Bacteria | 1P1ED@1224,2FFHF@1,347EX@2 | S | Bacteriophage protein K |
+| Mock__12_NODE_1_length_5360_cov_15.598303_2 | 1116472.MGMO_205c00050 | 1.3999999999999996e-78 | 298.9 | Gammaproteobacteria | Bacteria | 1NZPF@1224,1SRZ6@1236,28HVF@1,2Z81Q@2 | S | Bacteriophage scaffolding protein D |
+| Mock__12_NODE_1_length_5360_cov_15.598303_3 | 1116472.MGMO_205c00040 | 3.3e-13 | 79.7 | Gammaproteobacteria | Bacteria | 1NKF2@1224,1ST7F@1236,2EFW9@1,339NJ@2 | S | Microvirus J protein |
+| Mock__12_NODE_1_length_5360_cov_15.598303_4 | 1116472.MGMO_205c00030 | 5.399999999999998e-258 | 896.3 | Gammaproteobacteria | Bacteria | 1NRFQ@1224,1SKG7@1236,28IN7@1,2Z8NM@2 | S | Capsid protein (F protein) |
+| Mock__12_NODE_1_length_5360_cov_15.598303_5 | 1118153.MOY_16472 | 1.1e-95 | 355.9 | Gammaproteobacteria | Bacteria | 1R4RW@1224,1SM1Q@1236,28HGS@1,2Z7SJ@2 | S | Major spike protein (G protein) |
+
 ### Statistical Analysis
 
 A CSV with the Corncob results for this dataset will be written to `stats/corncob.results.csv`. It will also be available in `results.hdf5` under `/stats/cag/corncob`.
