@@ -15,4 +15,4 @@
      - [Download FASTQ from SRA](download-from-SRA)
      - [Download Whole Microbial Genomes](download-whole-genomes)
  - Concepts:
-     - [What is a gene?](what-is-a-gene)
+     - [What is a gene?](what-is-a-gene%3F)
