@@ -9,7 +9,7 @@
      - [Co-Abundant Gene Clustering](co-abundant-gene-clustering)
      - [Statistical Analysis](statistical-analysis)
  - [Output Files](output-files)
- - [Input File Format](input-files)
+ - [Input File Format](input-file-format)
  - [Nextflow Configuration](nextflow-configuration-file)
      - [Useful Options](useful-options)
  - Helpful Scripts:
