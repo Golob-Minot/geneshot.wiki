@@ -64,4 +64,3 @@ You will notice that the `nextflow run Golob-Minot/nextflow ...` command is writ
  - Short Read Alignment: The steps that `geneshot` takes to align short WGS reads against the catalog of microbial genes and quantify abundance can be customized with a variety of [[alignment options|alignment-based-analysis]]
  - Grouping Genes: `geneshot` greatly enhances the efficiency of gene-level metagenomic analysis by grouping genes by co-abundance, and the used can [[customize the parameters used for exhaustive linkage clustering|co-abundant-gene-clustering]]
  - Statistical Analysis: The user has the option to perform streamlined statistical analysis within the `geneshot` pipeline [[using the --formula flag|statistical-analysis]]
- - Whole Genome Alignment: The user has the option to [[align all of the assembled microbial genes against a catalog of whole microbial genomes|whole-genome-alignment]], using the --ref_genome_fasta and --ref_genome_csv flags
