@@ -85,7 +85,7 @@ A short summary of every CAG will be availabe in `results.hdf5` under `/annot/ca
 
 Example:
 
-| index | mean_abundance | prevalence | size |
+| CAG | mean_abundance | prevalence | size |
 | ----- | -------------- | ---------- | ---- |
 | 0     |  0.701758      |  0.8  | 67 |
 | 1     |  0.295198      |  0.8  |  9 |
