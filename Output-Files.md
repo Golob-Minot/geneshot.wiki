@@ -63,7 +63,7 @@ The DIAMOND reference database for all of the deduplicated gene sequences will b
 
 ### Co-Abundant Gene Groups (CAGs)
 
-A two column CSV describing which genes were grouped into which samples will be written to `ref/CAGs.csv.gz`. Columns are `CAG` and `gene`, with one row per gene. It will also be available in `results.hdf5` under `/annot/gene/cag`.
+A two column CSV describing which genes were grouped into which samples will be written to `ref/CAGs.csv.gz`. Columns are `CAG` and `gene`, with one row per gene. It will also be available in `results.hdf5` under `/annot/gene/cag`. Note that in the summary HDF (see below), this information is found in the `/annot/gene/all` table, and the `/annot/gene/cag` table is omitted as being duplicative.
 
 Example:
 
