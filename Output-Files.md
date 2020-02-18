@@ -75,6 +75,22 @@ Example:
 | 0 | Mock__2_NODE_6791_length_271_cov_1.759259_1 |
 | 0 | Mock__3_NODE_211_length_709_cov_5.498471_1 |
 
+
+### CAG Summary
+
+A short summary of every CAG will be availabe in `results.hdf5` under `/annot/cag/all`, containing the:
+  - Size (number of genes) per CAG
+  - Prevalence: proportion of samples in which the CAG was observed with a relative abundance > 0
+  - Mean abundance: Average abundance across all samples
+
+Example:
+
+| index | mean_abundance | prevalence | size |
+| ----- | -------------- | ---------- | ---- |
+| 0     |  0.701758      |  0.8  | 67 |
+| 1     |  0.295198      |  0.8  |  9 |
+| 2     |  0.003044      |  0.2  |  2 |
+
 ### Gene Abundance
 
 Abundance of every gene in every sample in [feather format](https://blog.rstudio.com/2016/03/29/feather/) will be written to `abund/gene.abund.feather`. This table will be available in `results.hdf5` under `/abund/gene/wide`. Abundances are calculated as the depth of sequencing for each individual gene, divided by the sum of all depths of sequencing for every gene detected in a sample.
