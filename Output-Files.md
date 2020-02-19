@@ -154,6 +154,29 @@ Example:
 | Mock__12_NODE_1_length_5360_cov_15.598303_4 | 1116472.MGMO_205c00030 | 5.399999999999998e-258 | 896.3 | Gammaproteobacteria | Bacteria | 1NRFQ@1224,1SKG7@1236,28IN7@1,2Z8NM@2 | S | Capsid protein (F protein) |
 | Mock__12_NODE_1_length_5360_cov_15.598303_5 | 1118153.MOY_16472 | 1.1e-95 | 355.9 | Gammaproteobacteria | Bacteria | 1R4RW@1224,1SM1Q@1236,28HGS@1,2Z7SJ@2 | S | Major spike protein (G protein) |
 
+### Ordination
+
+For convenience, ordination is performed using the CAG abundance information to help provide
+a quick measure of sample similarity to the user. This includes both PCA and t-SNE, and the
+output tables can be found in `/ordination/pca` and `/ordination/tsne`. Examples of those outputs
+are:
+
+| specimen | PC1 (94.4%) | PC2 (5.6%) | PC3 (4.8E-15%) |
+| ----- | ----------- | ---------- | -------------- |
+| Mock__12 |  0.986596 | -0.097462 | -7.470813e-11 |
+| Mock__14 | -0.395635 | -0.052598 |  6.401242e-09 |
+| Mock__13 |  0.141401 |  0.257170 | -5.739458e-16 |
+| Mock__15 | -0.305487 | -0.055524 | -7.774022e-10 |
+| Mock__11 | -0.426874 | -0.051585 | -5.549131e-09 |
+
+| specimen | t-SNE 1 | t-SNE 2 |
+| ----- | ------- | ------- |
+| Mock__12 |  -67.135109 | 26.804821 |
+| Mock__14 | -115.964615 | 10.169141 |
+| Mock__13 | -126.923698 | 62.394192 |
+| Mock__15 |  -38.498631 | 69.708954 |
+| Mock__11 |  -86.144646 | 93.732803 |
+
 ### Statistical Analysis
 
 A CSV with the Corncob results for this dataset will be written to `stats/corncob.results.csv`. It will also be available in `results.hdf5` under `/stats/cag/corncob`.
