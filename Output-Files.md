@@ -199,3 +199,4 @@ In addition to the full set of results found in the `${output_prefix}.full.hdf5`
 * Abundance of every CAG in every sample: `/abund/cag/wide`
 * Summary of all annotations available for each gene: `/annot/gene/all`
 * Table with statistical analysis results: `/stats/cag/corncob`
+* Ordination tables, both `/ordination/pca` and `/ordination/tsne`
