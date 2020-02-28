@@ -7,5 +7,3 @@ Based on what parameters you select, Geneshot may be run in a few different ways
 ![Geneshot schematic](https://github.com/Golob-Minot/geneshot/raw/denovo_cags/img/schematic_diagram.jpg)
 
 [[Reading Geneshot Results|output-files]]
-
-**NOTE:** This documentation is describing the code currently located on the `denovo_cags` branch. When that code is merged into `master`, this notice will be deleted from the wiki.
