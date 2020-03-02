@@ -154,6 +154,19 @@ Example:
 | Mock__12_NODE_1_length_5360_cov_15.598303_4 | 1116472.MGMO_205c00030 | 5.399999999999998e-258 | 896.3 | Gammaproteobacteria | Bacteria | 1NRFQ@1224,1SKG7@1236,28IN7@1,2Z8NM@2 | S | Capsid protein (F protein) |
 | Mock__12_NODE_1_length_5360_cov_15.598303_5 | 1118153.MOY_16472 | 1.1e-95 | 355.9 | Gammaproteobacteria | Bacteria | 1R4RW@1224,1SM1Q@1236,28HGS@1,2Z7SJ@2 | S | Major spike protein (G protein) |
 
+### Taxonomy
+
+The taxonomy used for the taxonomic annotation is provided in the output HDF5 under `/ref/taxonomy`, e.g.:
+
+| tax_id | name | parent | rank |
+| ------ | ---- | ------ | ---- |
+| 1 | root | 1 | no rank |
+| 2 | Bacteria | 131567 | superkingdom |
+| 6 | Azorhizobium | 335928 | genus |
+| 7 | Azorhizobium caulinodans | 6 | species |
+| 9 | Buchnera aphidicola | 32199 | species |
+
+
 ### Ordination
 
 For convenience, ordination is performed using the CAG abundance information to help provide
