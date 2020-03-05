@@ -4,6 +4,6 @@ Geneshot is a tool which allows researchers to analyze Whole-Genome Shotgun (WGS
 
 Based on what parameters you select, Geneshot may be run in a few different ways. Here is a schematic giving a very rough overview of what analysis is performed by Geneshot. For more details, see: [[Getting Started with Geneshot|getting-started]]
 
-![Geneshot schematic](https://github.com/Golob-Minot/geneshot/raw/denovo_cags/img/schematic_diagram.jpg)
+![Geneshot schematic](https://github.com/Golob-Minot/geneshot/raw/master/img/schematic_diagram.jpg)
 
 [[Reading Geneshot Results|output-files]]
