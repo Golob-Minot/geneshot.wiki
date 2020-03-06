@@ -204,6 +204,37 @@ Example:
 | phi.(Intercept) | estimate | -6.573817086548077 | 0 |
 | mu.(Intercept) | std_error | 0.15771708448454666 | 0 |
 
+### File Hierarchy
+
+Here's an example of how the output files can be structured. This is what you get
+when you analyze some of the test data, so depending on how many samples you have,
+etc., you will see different exact set of files, but in the same pattern.
+
+```
+output/
+├── [ 224]  abund
+│   ├── [ 616]  CAG.abund.feather
+│   ├── [ 128]  CAG.readcounts.csv.gz
+│   ├── [ 224]  details
+│   │   ├── [2.3K]  Mock__11.json.gz
+│   │   ├── [ 470]  Mock__12.json.gz
+│   │   ├── [2.8K]  Mock__13.json.gz
+│   │   ├── [2.6K]  Mock__14.json.gz
+│   │   └── [2.6K]  Mock__15.json.gz
+│   ├── [3.3K]  gene.abund.feather
+│   └── [ 237]  gene_list.0.csv.gz
+├── [  96]  annot
+│   └── [ 425]  genes.emapper.annotations.gz
+├── [437K]  geneshot.full.hdf5
+├── [318K]  geneshot.summary.hdf5
+├── [  96]  qc
+│   └── [  86]  readcounts.csv
+├── [  96]  ref
+│   └── [ 23K]  genes.dmnd
+└── [  96]  stats
+    └── [1.0K]  corncob.results.csv
+```
+
 ### Summary HDF
 
 In addition to the full set of results found in the `${output_prefix}.full.hdf5` HDF store, we will also make a smaller summary file: `${output_prefix}.summary.hdf5`. This will contain a subset of the data found in the full HDF store:
