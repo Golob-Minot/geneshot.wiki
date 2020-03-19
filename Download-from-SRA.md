@@ -24,7 +24,7 @@ but they do match the structure of the data within the SRA API.
 Here is an example of how you can run this script:
 
 ```
-nextflow run jgolob/geneshot/download_sra.nf \
+nextflow run Golob-Minot/geneshot/download_sra.nf \
     --accession PRJNA541981 \
     --output output_download_1
 ```
