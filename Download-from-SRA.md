@@ -1,7 +1,7 @@
 There are many occasions when it is useful to download metagenomic microbiome data from [SRA](https://www.ncbi.nlm.nih.gov/sra). To support this automated download in a way which makes it easy to subsequently analyze those FASTQ datasets with `geneshot`, we have provided a script called `download_sra.nf`. 
 
 ```
-nextflow run jgolob/geneshot/download_sra.nf <ARGUMENTS>
+nextflow run Golob-Minot/geneshot/download_sra.nf <ARGUMENTS>
 
 NOTE:   This script expects paired-end FASTQ data, and will not download any other type
 
