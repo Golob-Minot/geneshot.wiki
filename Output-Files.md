@@ -31,7 +31,7 @@ Example:
 
 All of the contigs, scaffolds, gene annotations, and logs produced during _de novo_ assembly for each specimen will be found in the `assembly/<specimen>/` folder.
 
-A CSV with information on every protein-coding sequence assembled from every sample (operationally termed 'alleles'), including the contig, position, sequencing depth, and GC content will be written to `assembly/allele.assembly.metrics.csv.gz`. This table will also be available in `results.hdf5` under `/abund/allele/assembly`.
+A CSV with information on every protein-coding sequence assembled from every sample (operationally termed 'alleles'), including the contig, position, sequencing depth, and GC content will be written to `assembly/allele.assembly.metrics.csv.gz`. This table will also be available in `results.hdf5` under `/abund/allele/assembly/<specimen>` with one table per specimen.
 
 Example: 
 
