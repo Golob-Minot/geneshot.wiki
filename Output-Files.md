@@ -3,68 +3,7 @@ Once you've run Geneshot, you will want to look at the results. Because Geneshot
 Many of the individual aspects of the results can be found in two formats:
 
   - A compressed text file in the output directory specified by `--output`
-  - A table in either the `${output_prefix}.results.hdf5` or `${output_prefix}.detailed.hdf5` output files. These are both written to the same output directory using the file name prefix specified by `--output_prefix`
-
-Here is an example of the output which is created when running the test data:
-
-```
-output
-├── [372K]  geneshot.results.hdf5
-├── [316K]  geneshot.details.hdf5
-├── [ 128]  stats
-│   ├── [ 104]  geneshot.breakaway.csv.gz
-│   └── [1.4K]  corncob.results.csv
-├── [  96]  ref
-│   └── [ 21K]  genes.dmnd
-├── [  96]  qc
-│   └── [  86]  readcounts.csv
-├── [ 224]  assembly
-│   ├── [ 224]  Mock__15
-│   │   ├── [ 67K]  Mock__15.megahit.log
-│   │   ├── [3.2K]  Mock__15.gff.gz
-│   │   ├── [ 11K]  Mock__15.faa.gz
-│   │   ├── [2.0K]  Mock__15.csv.gz
-│   │   └── [ 16K]  Mock__15.contigs.fasta.gz
-│   ├── [ 224]  Mock__14
-│   │   ├── [ 67K]  Mock__14.megahit.log
-│   │   ├── [3.4K]  Mock__14.gff.gz
-│   │   ├── [ 11K]  Mock__14.faa.gz
-│   │   ├── [2.1K]  Mock__14.csv.gz
-│   │   └── [ 16K]  Mock__14.contigs.fasta.gz
-│   ├── [ 224]  Mock__13
-│   │   ├── [ 68K]  Mock__13.megahit.log
-│   │   ├── [6.8K]  Mock__13.gff.gz
-│   │   ├── [ 11K]  Mock__13.faa.gz
-│   │   ├── [3.4K]  Mock__13.csv.gz
-│   │   └── [ 15K]  Mock__13.contigs.fasta.gz
-│   ├── [ 224]  Mock__12
-│   │   ├── [ 51K]  Mock__12.megahit.log
-│   │   ├── [ 653]  Mock__12.gff.gz
-│   │   ├── [1.3K]  Mock__12.faa.gz
-│   │   ├── [ 399]  Mock__12.csv.gz
-│   │   └── [1.8K]  Mock__12.contigs.fasta.gz
-│   └── [ 224]  Mock__11
-│       ├── [ 67K]  Mock__11.megahit.log
-│       ├── [2.9K]  Mock__11.gff.gz
-│       ├── [ 10K]  Mock__11.faa.gz
-│       ├── [1.8K]  Mock__11.csv.gz
-│       └── [ 14K]  Mock__11.contigs.fasta.gz
-└── [ 352]  abund
-    ├── [ 122]  specimen_reads_aligned.csv.gz
-    ├── [ 109]  specimen_gene_count.csv.gz
-    ├── [ 10M]  geneshot.details.hdf5
-    ├── [ 787]  gene_list.0.csv.gz
-    ├── [1012]  gene_length.csv.gz
-    ├── [4.5K]  gene.abund.feather
-    ├── [ 224]  details
-    │   ├── [3.1K]  Mock__15.json.gz
-    │   ├── [3.1K]  Mock__14.json.gz
-    │   ├── [3.7K]  Mock__13.json.gz
-    │   ├── [ 404]  Mock__12.json.gz
-    │   └── [2.9K]  Mock__11.json.gz
-    ├── [ 130]  CAG.readcounts.csv.gz
-    └── [ 664]  CAG.abund.feather
-```
+  - A table in either the `${output_prefix}.results.hdf5` or `${output_prefix}.details.hdf5` output files. These are both written to the same output directory using the file name prefix specified by `--output_prefix`
 
 NOTE: The file format [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) is used to collect all of the results because of its flexible support for combining multiple tabular datasets into a single data object. We have found that the most convenient way to read and write this data format is with the [Python/Pandas library](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_hdf.html#pandas.read_hdf).
 
@@ -107,7 +46,8 @@ Example:
 
 Geneshot uses the `breakaway` algorithm to estimate the total number of protein coding genes in a given sample. The results of that algorithm are available in the `/summary/breakaway` table in `results.hdf5`. For example:
 
-/summary/breakaway
+`/summary/breakaway`
+
 | specimen | error | estimand | estimate | interval_lower | interval_upper | reasonable |
 | --- | --- | --- | --- | --- | --- | --- |
 | Mock__11 | 0.0473 | richness | 75.0022 | 75.0004 | 75.0114 | False |
@@ -118,7 +58,8 @@ Geneshot uses the `breakaway` algorithm to estimate the total number of protein 
 
 A larger collection of sample-level summary metrics will be combined in a table called `/summary/all` in the `results.hdf5`. This includes the number of genes detected by assembly, by alignment, as well as the results of the `breakaway` algorithm for alpha diveristy. For example:
 
-/summary/all
+`/summary/all`
+
 | specimen | n_reads | aligned_reads | n_genes_aligned | error | estimand | estimate | interval_lower | interval_upper | reasonable | n_genes_assembled |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Mock__11 | 8076 | None | 75 | 0.0473 | richness | 75.0022 | 75.0004 | 75.0114 | False | 63 |
@@ -131,39 +72,25 @@ A larger collection of sample-level summary metrics will be combined in a table 
 
 All of the contigs, scaffolds, gene annotations, and logs produced during _de novo_ assembly for each specimen will be found in the `assembly/<specimen>/` folder.
 
-A CSV with information on every protein-coding sequence assembled from every sample (operationally termed 'alleles'), including the contig, position, sequencing depth, and GC content will be written to `assembly/allele.assembly.metrics.csv.gz`. This table will also be available in `results.hdf5` under `/abund/allele/assembly/<specimen>` with one table per specimen.
+A CSV with information on every protein-coding sequence assembled from every sample (operationally termed 'alleles'), including the contig, position, sequencing depth, and GC content will be written to `assembly/allele.assembly.metrics.csv.gz`. This table will also be available in `details.hdf5` under `/abund/allele/assembly/<specimen>` with one table per specimen.
 
 Example: 
 
-| contig_depth | contig_length | contig_num | details | gc | gene_name | gene_num | specimen | start | stop | strand |
-|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |
-| 22.380753 | 4357.0 | 1 | ID=1_1;partial=10;start_type=Edge;rbs_motif=None;rbs_spacer=None;gc_cont=0.287 | 0.287 | 1_length_4357_cov_22.380753_1 | 1 | Mock__2 | 1 | 1338 | 1 |
-| 22.380753 | 4357.0 | 1 | ID=1_2;partial=00;start_type=ATG;rbs_motif=AGGAG;rbs_spacer=5-10bp;gc_cont=0.302 | 0.302 | 1_length_4357_cov_22.380753_2 | 2 | Mock__2 | 1524 | 2765 | 1 |
-| 22.380753 | 4357.0 | 1 | ID=1_3;partial=00;start_type=ATG;rbs_motif=AGGAG;rbs_spacer=5-10bp;gc_cont=0.265 | 0.265 | 1_length_4357_cov_22.380753_3 | 3 | Mock__2 | 2951 | 3052 | 1 |
-| 22.380753 | 4357.0 | 1 | ID=1_4;partial=00;start_type=ATG;rbs_motif=AGGAG;rbs_spacer=5-10bp;gc_cont=0.322 | 0.322 | 1_length_4357_cov_22.380753_4 | 4 | Mock__2 | 3292 | 4236 | 1 |
-| 16.069435000000002 | 4318.0 | 2 | ID=2_1;partial=00;start_type=ATG;rbs_motif=GGAG/GAGG;rbs_spacer=5-10bp;gc_cont=0.361 | 0.361 | 2_length_4318_cov_16.069435_1 | 1 | Mock__2 | 212 | 856 | 1 |
+| contig | flag | gc_cont | gene_name | len | multi | partial | rbs_motif | rbs_spacer | specimen | start | start_type | stop | strand | catalog_gene |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| k59_0 | 1 | 0.386 | Mock__15__GENE__k59_0__flag=1__multi=20.7292__len=43660_1 | 43660 | 20.7292 | 0 | GGAG/GAGG | 5-10bp | Mock__15 | 510 | ATG | 716 | -1 | gene_f33b2fec_69aa |
+| k59_0 | 1 | 0.326 | Mock__15__GENE__k59_0__flag=1__multi=20.7292__len=43660_2 | 43660 | 20.7292 | 0 | GGA/GAG/AGG | 5-10bp | Mock__15 | 1002 | ATG | 1412 | 1 | gene_4f04b95b_137aa |
+| k59_0 | 1 | 0.4320000000000001 | Mock__15__GENE__k59_0__flag=1__multi=20.7292__len=43660_3 | 43660 | 20.7292 | 0 | GGA/GAG/AGG | 5-10bp | Mock__15 | 1702 | ATG | 1995 | 1 | gene_c49af40d_98aa |
+| k59_0 | 1 | 0.513 | Mock__15__GENE__k59_0__flag=1__multi=20.7292__len=43660_4 | 43660 | 20.7292 | 0 | GGA/GAG/AGG | 5-10bp | Mock__15 | 2027 | ATG | 2488 | -1 | gene_305ad6e4_154aa |
+| k59_0 | 1 | 0.503 | Mock__15__GENE__k59_0__flag=1__multi=20.7292__len=43660_5 | 43660 | 20.7292 | 0 | GGAG/GAGG | 5-10bp | Mock__15 | 2485 | ATG | 2961 | -1 | gene_2550103b_159aa |
 
 ### Gene Catalog
 
-All deduplicated gene sequences are written to `ref/genes.fasta.gz` in GZIP compressed FASTA format.
-
-A table in TSV format describing which alleles were grouped together to form deduplicated genes, using the indicated percent identity threshold, will be written to `ref/genes.alleles.tsv.gz`. It will also be available in `results.hdf5` under `/annot/allele/gene`.
-
-Example:
-
-| gene | allele |
-|  ---  |  ---  |
-| Mock__4_NODE_1_length_4168_cov_15.434476_1 | Mock__4_NODE_1_length_4168_cov_15.434476_1 |
-| Mock__4_NODE_1_length_4168_cov_15.434476_1 | Mock__2_NODE_2_length_4318_cov_16.069435_1 |
-| Mock__4_NODE_1_length_4168_cov_15.434476_1 | Mock__3_NODE_2_length_4301_cov_15.401319_1 |
-| Mock__4_NODE_1_length_4168_cov_15.434476_1 | Mock__1_NODE_2_length_4150_cov_16.511355_1 |
-| Mock__4_NODE_1_length_4168_cov_15.434476_2 | Mock__4_NODE_1_length_4168_cov_15.434476_2 |
-
-The DIAMOND reference database for all of the deduplicated gene sequences will be written to `ref/genes.dmnd`.
+The DIAMOND reference database for all of the deduplicated gene sequences will be written to `ref/genes.dmnd`. This file can be converted into FASTA by the user if needed.
 
 ### Co-Abundant Gene Groups (CAGs)
 
-A two column CSV describing which genes were grouped into which samples will be written to `ref/CAGs.csv.gz`. Columns are `CAG` and `gene`, with one row per gene. It will also be available in `results.hdf5` under `/annot/gene/cag`. Note that in the summary HDF (see below), this information is found in the `/annot/gene/all` table, and the `/annot/gene/cag` table is omitted as being duplicative.
+A two column CSV describing which genes were grouped into which samples will be written to `ref/CAGs.csv.gz`. Columns are `CAG` and `gene`, with one row per gene. It will also be available in `results.hdf5` under `/annot/gene/cag`. 
 
 Example:
 
@@ -178,18 +105,19 @@ Example:
 
 ### CAG Summary
 
-A short summary of every CAG will be availabe in `results.hdf5` under `/annot/cag/all`, containing the:
+A short summary of every CAG will be available in `results.hdf5` under `/annot/cag/all`, containing the:
   - Size (number of genes) per CAG
   - Prevalence: proportion of samples in which the CAG was observed with a relative abundance > 0
   - Mean abundance: Average abundance across all samples
+  - Std. abundance: Standard deviation of the abundance values across all samples
 
 Example:
 
-| CAG | mean_abundance | prevalence | size |
-| ----- | -------------- | ---------- | ---- |
-| 0     |  0.701758      |  0.8  | 67 |
-| 1     |  0.295198      |  0.8  |  9 |
-| 2     |  0.003044      |  0.2  |  2 |
+| CAG | mean_abundance | prevalence | size | std_abundance |
+| --- | --- | --- | --- | --- |
+| 0.0 | 0.7048885226249695 | 0.8 | 75.0 | 0.42067644000053406 |
+| 1.0 | 0.014859299175441265 | 0.2 | 12.0 | 0.03322640433907509 |
+| 2.0 | 0.2802521586418152 | 0.8 | 7.0 | 0.41875842213630676 |
 
 ### Gene Abundance
 
@@ -217,7 +145,7 @@ Example:
 | 3.0 | 0.0 | 0.08 | 0.02 | 0.05 |
 | 4.0 | 0.01 | 0.04 | 0.08 | 0.01 |
 
-A more complete description of the detection of every gene in every sample can be found in the JSON files output by FAMLI, which will be written to `/abund/details` with a single file per specimen. In addition, this data will be aggregated into a single table in `results.hdf5` under '/abund/gene/long`. Here is an example of the information found in that table:
+A more complete description of the detection of every gene in every sample can be found in the JSON files output by FAMLI, which will be written to `abund/details/` with a single JSON file per specimen. In addition, this data will be aggregated into a single table in `details.hdf5` under '/abund/gene/long`. Here is an example of the information found in that table:
 
 | coverage | depth | id | length | nreads | std | specimen |
 |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |
@@ -311,36 +239,60 @@ when you analyze some of the test data, so depending on how many samples you hav
 etc., you will see different exact set of files, but in the same pattern.
 
 ```
-output/
-├── [ 224]  abund
-│   ├── [ 616]  CAG.abund.feather
-│   ├── [ 128]  CAG.readcounts.csv.gz
-│   ├── [ 224]  details
-│   │   ├── [2.3K]  Mock__11.json.gz
-│   │   ├── [ 470]  Mock__12.json.gz
-│   │   ├── [2.8K]  Mock__13.json.gz
-│   │   ├── [2.6K]  Mock__14.json.gz
-│   │   └── [2.6K]  Mock__15.json.gz
-│   ├── [3.3K]  gene.abund.feather
-│   └── [ 237]  gene_list.0.csv.gz
-├── [  96]  annot
-│   └── [ 425]  genes.emapper.annotations.gz
-├── [437K]  geneshot.full.hdf5
-├── [318K]  geneshot.summary.hdf5
+output
+├── [372K]  geneshot.results.hdf5
+├── [316K]  geneshot.details.hdf5
+├── [ 128]  stats
+│   ├── [ 104]  geneshot.breakaway.csv.gz
+│   └── [1.4K]  corncob.results.csv
+├── [  96]  ref
+│   └── [ 21K]  genes.dmnd
 ├── [  96]  qc
 │   └── [  86]  readcounts.csv
-├── [  96]  ref
-│   └── [ 23K]  genes.dmnd
-└── [  96]  stats
-    └── [1.0K]  corncob.results.csv
+├── [ 224]  assembly
+│   ├── [ 224]  Mock__15
+│   │   ├── [ 67K]  Mock__15.megahit.log
+│   │   ├── [3.2K]  Mock__15.gff.gz
+│   │   ├── [ 11K]  Mock__15.faa.gz
+│   │   ├── [2.0K]  Mock__15.csv.gz
+│   │   └── [ 16K]  Mock__15.contigs.fasta.gz
+│   ├── [ 224]  Mock__14
+│   │   ├── [ 67K]  Mock__14.megahit.log
+│   │   ├── [3.4K]  Mock__14.gff.gz
+│   │   ├── [ 11K]  Mock__14.faa.gz
+│   │   ├── [2.1K]  Mock__14.csv.gz
+│   │   └── [ 16K]  Mock__14.contigs.fasta.gz
+│   ├── [ 224]  Mock__13
+│   │   ├── [ 68K]  Mock__13.megahit.log
+│   │   ├── [6.8K]  Mock__13.gff.gz
+│   │   ├── [ 11K]  Mock__13.faa.gz
+│   │   ├── [3.4K]  Mock__13.csv.gz
+│   │   └── [ 15K]  Mock__13.contigs.fasta.gz
+│   ├── [ 224]  Mock__12
+│   │   ├── [ 51K]  Mock__12.megahit.log
+│   │   ├── [ 653]  Mock__12.gff.gz
+│   │   ├── [1.3K]  Mock__12.faa.gz
+│   │   ├── [ 399]  Mock__12.csv.gz
+│   │   └── [1.8K]  Mock__12.contigs.fasta.gz
+│   └── [ 224]  Mock__11
+│       ├── [ 67K]  Mock__11.megahit.log
+│       ├── [2.9K]  Mock__11.gff.gz
+│       ├── [ 10K]  Mock__11.faa.gz
+│       ├── [1.8K]  Mock__11.csv.gz
+│       └── [ 14K]  Mock__11.contigs.fasta.gz
+└── [ 352]  abund
+    ├── [ 122]  specimen_reads_aligned.csv.gz
+    ├── [ 109]  specimen_gene_count.csv.gz
+    ├── [ 10M]  geneshot.details.hdf5
+    ├── [ 787]  gene_list.0.csv.gz
+    ├── [1012]  gene_length.csv.gz
+    ├── [4.5K]  gene.abund.feather
+    ├── [ 224]  details
+    │   ├── [3.1K]  Mock__15.json.gz
+    │   ├── [3.1K]  Mock__14.json.gz
+    │   ├── [3.7K]  Mock__13.json.gz
+    │   ├── [ 404]  Mock__12.json.gz
+    │   └── [2.9K]  Mock__11.json.gz
+    ├── [ 130]  CAG.readcounts.csv.gz
+    └── [ 664]  CAG.abund.feather
 ```
-
-### Summary HDF
-
-In addition to the full set of results found in the `${output_prefix}.full.hdf5` HDF store, we will also make a smaller summary file: `${output_prefix}.summary.hdf5`. This will contain a subset of the data found in the full HDF store:
-* Manifest table provided by the user: `/manifest`
-* Number of reads per sample: `/summary/readcount`
-* Abundance of every CAG in every sample: `/abund/cag/wide`
-* Summary of all annotations available for each gene: `/annot/gene/all`
-* Table with statistical analysis results: `/stats/cag/corncob`
-* Ordination tables, both `/ordination/pca` and `/ordination/tsne`
