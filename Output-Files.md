@@ -5,6 +5,67 @@ Many of the individual aspects of the results can be found in two formats:
   - A compressed text file in the output directory specified by `--output`
   - A table in either the `${output_prefix}.results.hdf5` or `${output_prefix}.detailed.hdf5` output files. These are both written to the same output directory using the file name prefix specified by `--output_prefix`
 
+Here is an example of the output which is created when running the test data:
+
+
+output
+├── [372K]  geneshot.results.hdf5
+├── [316K]  geneshot.details.hdf5
+├── [ 128]  stats
+│   ├── [ 104]  geneshot.breakaway.csv.gz -> /Users/sminot/Documents/GitHub/geneshot/work/26/4d0e3976d12cad6c913ada677499c4/geneshot.breakaway.csv.gz
+│   └── [1.4K]  corncob.results.csv
+├── [  96]  ref
+│   └── [ 21K]  genes.dmnd
+├── [  96]  qc
+│   └── [  86]  readcounts.csv
+├── [ 224]  assembly
+│   ├── [ 224]  Mock__15
+│   │   ├── [ 67K]  Mock__15.megahit.log
+│   │   ├── [3.2K]  Mock__15.gff.gz
+│   │   ├── [ 11K]  Mock__15.faa.gz
+│   │   ├── [2.0K]  Mock__15.csv.gz
+│   │   └── [ 16K]  Mock__15.contigs.fasta.gz
+│   ├── [ 224]  Mock__14
+│   │   ├── [ 67K]  Mock__14.megahit.log
+│   │   ├── [3.4K]  Mock__14.gff.gz
+│   │   ├── [ 11K]  Mock__14.faa.gz
+│   │   ├── [2.1K]  Mock__14.csv.gz
+│   │   └── [ 16K]  Mock__14.contigs.fasta.gz
+│   ├── [ 224]  Mock__13
+│   │   ├── [ 68K]  Mock__13.megahit.log
+│   │   ├── [6.8K]  Mock__13.gff.gz
+│   │   ├── [ 11K]  Mock__13.faa.gz
+│   │   ├── [3.4K]  Mock__13.csv.gz
+│   │   └── [ 15K]  Mock__13.contigs.fasta.gz
+│   ├── [ 224]  Mock__12
+│   │   ├── [ 51K]  Mock__12.megahit.log
+│   │   ├── [ 653]  Mock__12.gff.gz
+│   │   ├── [1.3K]  Mock__12.faa.gz
+│   │   ├── [ 399]  Mock__12.csv.gz
+│   │   └── [1.8K]  Mock__12.contigs.fasta.gz
+│   └── [ 224]  Mock__11
+│       ├── [ 67K]  Mock__11.megahit.log
+│       ├── [2.9K]  Mock__11.gff.gz
+│       ├── [ 10K]  Mock__11.faa.gz
+│       ├── [1.8K]  Mock__11.csv.gz
+│       └── [ 14K]  Mock__11.contigs.fasta.gz
+└── [ 352]  abund
+    ├── [ 122]  specimen_reads_aligned.csv.gz
+    ├── [ 109]  specimen_gene_count.csv.gz
+    ├── [ 10M]  geneshot.details.hdf5
+    ├── [ 787]  gene_list.0.csv.gz
+    ├── [1012]  gene_length.csv.gz
+    ├── [4.5K]  gene.abund.feather
+    ├── [ 224]  details
+    │   ├── [3.1K]  Mock__15.json.gz
+    │   ├── [3.1K]  Mock__14.json.gz
+    │   ├── [3.7K]  Mock__13.json.gz
+    │   ├── [ 404]  Mock__12.json.gz
+    │   └── [2.9K]  Mock__11.json.gz
+    ├── [ 130]  CAG.readcounts.csv.gz
+    └── [ 664]  CAG.abund.feather
+
+
 NOTE: The file format [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) is used to collect all of the results because of its flexible support for combining multiple tabular datasets into a single data object. We have found that the most convenient way to read and write this data format is with the [Python/Pandas library](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_hdf.html#pandas.read_hdf).
 
 Example:
