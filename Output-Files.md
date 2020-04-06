@@ -18,6 +18,20 @@ manifest_df = pd.read_hdf("geneshot.results.hdf5", "/manifest")
 
 If the `--savereads` flag is used, all of the preprocessed WGS FASTQ files will be written to the `qc/` folder.
 
+### Manifest
+
+The table used as input for the entire analysis will be saved in the `results.hdf5` under `/manifest`.
+
+```
+| specimen | R1 | R2 | I1 | I2 | batch | label1 | label2 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Mock__11 | data/Mock__11.R1.fastq.gz | data/Mock__11.R2.fastq.gz | data/Mock__11.I1.fastq.gz | data/Mock__11.I2.fastq.gz | mock | 0 | 1 |
+| Mock__11 | data/Mock__11.R1.fastq.gz | data/Mock__11.R2.fastq.gz | data/Mock__11.I1.fastq.gz | data/Mock__11.I2.fastq.gz | mock | 0 | 1 |
+| Mock__12 | data/Mock__12.R1.fastq.gz | data/Mock__12.R2.fastq.gz | data/Mock__12.I1.fastq.gz | data/Mock__12.I2.fastq.gz | mock | 1 | 0 |
+| Mock__13 | data/Mock__13.R1.fastq.gz | data/Mock__13.R2.fastq.gz | data/Mock__13.I1.fastq.gz | data/Mock__13.I2.fastq.gz | mock | 1 | 1 |
+| Mock__14 | data/Mock__14.R1.fastq.gz | data/Mock__14.R2.fastq.gz | data/Mock__14.I1.fastq.gz | data/Mock__14.I2.fastq.gz | mock | 0 | 0 |
+```
+
 ### Read Numbers
 
 The number of paired-end reads per sample (2X the number of read pairs, to be explicit), as well as the number of paired-end reads which successfully align against the gene catalog, will be written to `/summary/readcount` in the output HDF store.
