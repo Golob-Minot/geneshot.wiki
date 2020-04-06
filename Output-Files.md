@@ -44,6 +44,28 @@ Example:
 | Mock__11 | 8076 | 6740 |
 | Mock__15 | 8952 | 7517 |
 
+Geneshot uses the `breakaway` algorithm to estimate the total number of protein coding genes in a given sample. The results of that algorithm are available in the `/summary/breakaway` table in `results.hdf5`. For example:
+
+/summary/breakaway
+| specimen | error | estimand | estimate | interval_lower | interval_upper | reasonable |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mock__11 | 0.0473 | richness | 75.0022 | 75.0004 | 75.0114 | False |
+| Mock__12 | 2.2399e-24 | richness | 7.0 | 7.0 | nan | False |
+| Mock__13 | 0.4269 | richness | 90.1764 | 90.0338 | 90.9194 | False |
+| Mock__14 | 0.0411 | richness | 81.0017 | 81.0003 | 81.0086 | False |
+| Mock__15 | 0.0473 | richness | 82.0022 | 82.0004 | 82.0114 | False |
+
+A larger collection of sample-level summary metrics will be combined in a table called `/summary/all` in the `results.hdf5`. This includes the number of genes detected by assembly, by alignment, as well as the results of the `breakaway` algorithm for alpha diveristy. For example:
+
+/summary/all
+| specimen | n_reads | aligned_reads | n_genes_aligned | error | estimand | estimate | interval_lower | interval_upper | reasonable | n_genes_assembled |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mock__11 | 8076 | None | 75 | 0.0473 | richness | 75.0022 | 75.0004 | 75.0114 | False | 63 |
+| Mock__12 | 876 | None | 7 | 2.2399e-24 | richness | 7.0 | 7.0 | nan | False | 7 |
+| Mock__13 | 2492 | None | 90 | 0.4269 | richness | 90.1764 | 90.0338 | 90.9194 | False | 116 |
+| Mock__14 | 8252 | None | 81 | 0.0411 | richness | 81.0017 | 81.0003 | 81.0086 | False | 71 |
+| Mock__15 | 8952 | None | 82 | 0.0473 | richness | 82.0022 | 82.0004 | 82.0114 | False | 70 |
+
 ### _De novo_ Assembly
 
 All of the contigs, scaffolds, gene annotations, and logs produced during _de novo_ assembly for each specimen will be found in the `assembly/<specimen>/` folder.
