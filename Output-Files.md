@@ -188,7 +188,7 @@ The taxonomy used for the taxonomic annotation is provided in the output HDF5 un
 
 For convenience, ordination is performed using the CAG abundance information to help provide
 a quick measure of sample similarity to the user. This includes both PCA and t-SNE, and the
-output tables can be found in `/ordination/pca` and `/ordination/tsne`. Examples of those outputs
+output tables can be found in `results.hdf5` under `/ordination/pca` and `/ordination/tsne`. Examples of those outputs
 are:
 
 | specimen | PC1 (94.4%) | PC2 (5.6%) | PC3 (4.8E-15%) |
