@@ -7,12 +7,12 @@ Many of the individual aspects of the results can be found in two formats:
 
 Here is an example of the output which is created when running the test data:
 
-
+```
 output
 ├── [372K]  geneshot.results.hdf5
 ├── [316K]  geneshot.details.hdf5
 ├── [ 128]  stats
-│   ├── [ 104]  geneshot.breakaway.csv.gz -> /Users/sminot/Documents/GitHub/geneshot/work/26/4d0e3976d12cad6c913ada677499c4/geneshot.breakaway.csv.gz
+│   ├── [ 104]  geneshot.breakaway.csv.gz
 │   └── [1.4K]  corncob.results.csv
 ├── [  96]  ref
 │   └── [ 21K]  genes.dmnd
@@ -64,7 +64,7 @@ output
     │   └── [2.9K]  Mock__11.json.gz
     ├── [ 130]  CAG.readcounts.csv.gz
     └── [ 664]  CAG.abund.feather
-
+```
 
 NOTE: The file format [HDF5](https://support.hdfgroup.org/HDF5/whatishdf5.html) is used to collect all of the results because of its flexible support for combining multiple tabular datasets into a single data object. We have found that the most convenient way to read and write this data format is with the [Python/Pandas library](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_hdf.html#pandas.read_hdf).
 
