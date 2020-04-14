@@ -145,7 +145,7 @@ Example:
 | 3.0 | 0.0 | 0.08 | 0.02 | 0.05 |
 | 4.0 | 0.01 | 0.04 | 0.08 | 0.01 |
 
-A more complete description of the detection of every gene in every sample can be found in the JSON files output by FAMLI, which will be written to `abund/details/` with a single JSON file per specimen. In addition, this data will be aggregated into a single table in `details.hdf5` under '/abund/gene/long`. Here is an example of the information found in that table:
+A more complete description of the detection of every gene in every sample can be found in the JSON files output by FAMLI, which will be written to `abund/details/` with a single JSON file per specimen. In addition, this data will be aggregated into a single table in `details.hdf5` under `/abund/gene/long/<specimen>`. Here is an example of the information found in that table:
 
 | coverage | depth | id | length | nreads | std | specimen |
 |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |
