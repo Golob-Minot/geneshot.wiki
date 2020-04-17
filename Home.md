@@ -6,4 +6,6 @@ Based on what parameters you select, Geneshot may be run in a few different ways
 
 ![Geneshot schematic](https://github.com/Golob-Minot/geneshot/raw/master/img/schematic_diagram.jpg)
 
+![Alternative schematic](https://github.com/Golob-Minot/geneshot/raw/master/img/2020-04-15-geneshot-schematic.png)
+
 [[Reading Geneshot Results|output-files]]
