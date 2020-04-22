@@ -9,6 +9,7 @@
      - [Co-Abundant Gene Clustering](co-abundant-gene-clustering)
      - [Statistical Analysis](statistical-analysis)
  - [Output Files](output-files)
+     - [Reading HDF5 with R](Reading-HDF5-with-R)
  - [Input File Format](input-file-format)
  - [Nextflow Configuration](nextflow-configuration-file)
      - [Useful Options](useful-options)
