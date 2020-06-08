@@ -18,12 +18,13 @@ It is recommended that binary variables are coded as 0 / 1, categorical variable
 
 This is one particular experimental design used for illustrative purposes, and likely does not fit your experiment.
 
-In order to enable the statistical analysis, use the --formula flag. This formula will be used to run [Corncob](https://github.com/bryandmartin/corncob) on each CAG individually, testing for association with those features described in the manifest.
+In order to enable the statistical analysis, use the --formula flag. This formula will be used to run [Corncob](https://github.com/bryandmartin/corncob) on each CAG individually, testing for association with those features described in the manifest. Multiple formulae may be specified as a comma-delimited list.
 
 Examples:
 
   - `--formula "disease"`: Test for the association of the relative abundance of every CAG with the binary `disease` label
   - `--formula "disease + participant"`: Test for the association of the relative abundance of every CAG with the binary `disease` label, allowing for the intercept to vary by participant (because it is a categorical variable in the provided table)
+  - `--formula "disease,participant"`: In two independent models, test for the association of the relative abundance of every CAG with (a) the binary `disease` label and (b) the categorical `participant` label
   - `--formula "disease + bristol + participant"`: Test for the association of the relative abundance of every CAG with the binary `disease` label and the continuous `bristol` label, while allowing the intercept to vary by participant
   - `--formula "disease * bristol + participant"`: Test for the association of the relative abundance of every CAG with the binary `disease` label and the continuous `bristol` label, while allowing for an interaction term between disease:bristol, while also allowing the intercept to vary by participant
 
