@@ -30,33 +30,17 @@ The table used as input for the entire analysis will be saved in the `results.hd
 | Mock__13 | data/Mock__13.R1.fastq.gz | data/Mock__13.R2.fastq.gz | data/Mock__13.I1.fastq.gz | data/Mock__13.I2.fastq.gz | mock | 1 | 1 |
 | Mock__14 | data/Mock__14.R1.fastq.gz | data/Mock__14.R2.fastq.gz | data/Mock__14.I1.fastq.gz | data/Mock__14.I2.fastq.gz | mock | 0 | 0 |
 
-### Read Numbers
+### Specimen Summary
 
-The number of paired-end reads per sample (2X the number of read pairs, to be explicit), as well as the number of paired-end reads which successfully align against the gene catalog, will be written to `/summary/readcount` in the output HDF store.
+Each sample can be summarized overall with a number of metrics, including:
 
-Example:
+- The number of paired-end reads input per sample (2X the number of read pairs, to be explicit)
+- The number of paired-end reads which successfully align against the gene catalog
+- The estimated total number of protein coding genes in a given sample (using the `breakaway` algorithm)
+- The number of genes detected by assembly
+- The number of genes detected by alignment
 
-| specimen | n_reads | aligned_reads |
-|  ---  |  ---  |  ---  |
-| Mock__14 | 8252 | 6903 |
-| Mock__13 | 2492 | 2065 |
-| Mock__12 | 876 | 775 |
-| Mock__11 | 8076 | 6740 |
-| Mock__15 | 8952 | 7517 |
-
-Geneshot uses the `breakaway` algorithm to estimate the total number of protein coding genes in a given sample. The results of that algorithm are available in the `/summary/breakaway` table in `results.hdf5`. For example:
-
-`/summary/breakaway`
-
-| specimen | error | estimand | estimate | interval_lower | interval_upper | reasonable |
-| --- | --- | --- | --- | --- | --- | --- |
-| Mock__11 | 0.0473 | richness | 75.0022 | 75.0004 | 75.0114 | False |
-| Mock__12 | 2.2399e-24 | richness | 7.0 | 7.0 | nan | False |
-| Mock__13 | 0.4269 | richness | 90.1764 | 90.0338 | 90.9194 | False |
-| Mock__14 | 0.0411 | richness | 81.0017 | 81.0003 | 81.0086 | False |
-| Mock__15 | 0.0473 | richness | 82.0022 | 82.0004 | 82.0114 | False |
-
-A larger collection of sample-level summary metrics will be combined in a table called `/summary/all` in the `results.hdf5`. This includes the number of genes detected by assembly, by alignment, as well as the results of the `breakaway` algorithm for alpha diveristy. For example:
+For example:
 
 `/summary/all`
 
