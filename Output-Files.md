@@ -121,19 +121,7 @@ Example:
 
 ### Gene Abundance
 
-Abundance of every gene in every sample in [feather format](https://blog.rstudio.com/2016/03/29/feather/) will be written to `abund/gene.abund.feather`. This table will be available in `results.hdf5` under `/abund/gene/wide`. Abundances are calculated as the depth of sequencing for each individual gene, divided by the sum of all depths of sequencing for every gene detected in a sample.
-
-Example:
-
-| index | Mock__1 | Mock__2 | Mock__4 | Mock__3 |
-|  ---  |  ---  |  ---  |  ---  |  ---  |
-| Mock__4_NODE_7717_length_262_cov_2.753623_1 | 0E+002 | 2E-052 | 6E-052 | 5E-052 |
-| Mock__2_NODE_3808_length_333_cov_2.330935_1 | 4E-052 | 3E-052 | 0E+002 | 4E-052 |
-| Mock__2_NODE_12408_length_211_cov_2.435897_1 | 6E-052 | 5E-052 | 0E+002 | 0E+002 |
-| Mock__1_NODE_7309_length_265_cov_1.809524_1 | 4E-052 | 3E-052 | 0E+002 | 3E-052 |
-| Mock__1_NODE_11183_length_224_cov_2.071006_1 | 4E-052 | 2E-052 | 3E-052 | 2E-052 |
-
-Abundance of every CAG in every sample in [feather format](https://blog.rstudio.com/2016/03/29/feather/) will be written to `abund/CAG.abund.feather`. This table will be available in `results.hdf5` under `/abund/cag/wide`. Abundances are calculated as the sum of the gene-level abundances (above) over all of the genes contained in a given CAG.
+Abundance of every CAG in every sample in [feather format](https://blog.rstudio.com/2016/03/29/feather/) will be written to `abund/CAG.abund.feather`. This table will be available in `results.hdf5` under `/abund/cag/wide`. Abundances are calculated as the sum of the gene-level sequencing depth divided by the sum of sequencing depth for all genes in that sample.
 
 Example:
 
@@ -145,7 +133,7 @@ Example:
 | 3.0 | 0.0 | 0.08 | 0.02 | 0.05 |
 | 4.0 | 0.01 | 0.04 | 0.08 | 0.01 |
 
-A more complete description of the detection of every gene in every sample can be found in the JSON files output by FAMLI, which will be written to `abund/details/` with a single JSON file per specimen. In addition, this data will be aggregated into a single table in `details.hdf5` under `/abund/gene/long/<specimen>`. Here is an example of the information found in that table:
+Abundance of every gene in every sample in will be available in `results.hdf5` under `/abund/gene/long/<specimen>`. Here is an example of the information found in that table:
 
 | coverage | depth | id | length | nreads | std | specimen |
 |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |
