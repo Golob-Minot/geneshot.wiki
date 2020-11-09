@@ -13,6 +13,7 @@
  - [Input File Format](input-file-format)
  - [Nextflow Configuration](nextflow-configuration-file)
      - [Useful Options](useful-options)
+     - [Nextflow Version](nextflow-version)
  - Helpful Scripts:
      - [Download FASTQ from SRA](download-from-SRA)
  - Concepts:
