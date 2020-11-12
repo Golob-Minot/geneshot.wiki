@@ -14,6 +14,7 @@
  - [Nextflow Configuration](nextflow-configuration-file)
      - [Useful Options](useful-options)
      - [Nextflow Version](nextflow-version)
+     - [Execution Backend](Execution-Backend)
  - Helpful Scripts:
      - [Download FASTQ from SRA](download-from-SRA)
  - Concepts:
