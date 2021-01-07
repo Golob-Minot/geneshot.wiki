@@ -19,3 +19,4 @@
      - [Download FASTQ from SRA](download-from-SRA)
  - Concepts:
      - [What is a gene?](what-is-a-gene%3F)
+     - [Notes on metadata formatting](Notes-on-Metadata)
