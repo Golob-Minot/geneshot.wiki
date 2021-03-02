@@ -8,6 +8,7 @@
      - [Alignment-Based Analysis](alignment-based-analysis)
      - [Co-Abundant Gene Clustering](co-abundant-gene-clustering)
      - [Statistical Analysis](statistical-analysis)
+     - [External Gene Catalog](external-gene-catalog)
  - [Output Files](output-files)
      - [Reading HDF5 with R](Reading-HDF5-with-R)
  - [Input File Format](input-file-format)
