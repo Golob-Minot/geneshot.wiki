@@ -47,6 +47,15 @@ Because each genome name can be quite long, an integer index is created
 for each genome and used to refer to it in many of the outputs. The integer
 index can be mapped back to the input genome using the `/genomes/manifest` table.
 
+### Contigs
+
+In addition to the external genomes, AMGMA will align the gene catalog
+against the set of long contigs (above a given size threshold) generated
+_de novo_ by `geneshot`. For this reason, users of AMGMA will see results
+for contig sequences (in which every contig name starts with the name
+of the specimen it was assembled from) in addition to the genomes which
+were input.
+
 ## Output Files
 
 The output of AMGMA consists of three files:
@@ -87,3 +96,40 @@ genome_ix | parameter | estimate | p_value | std_error | q_value | neg_log10_qva
 159 | speciesClostridium scindens | -30 | 1 | 1.2e+05 | 1 | 7.4e-09 | -0.00025
 159 | speciesClostridium symbiosum | -29 | 1 | 9.8e+04 | 1 | 7.4e-09 | -0.0003
 159 | speciesEubacterium rectale | -30 | 1 | 1.1e+05 | 1 | 7.4e-09 | -0.00028
+
+### Detailed Alignments (`/genomes/detail/<CONTIG ID>`)
+
+Displays the alignment of a gene catalog against a single genome
+(identified with the `id` from the manifest).
+
+index | contig | gene | pident | contig_start | contig_end | contig_len | genome_id | CAG
+--- | --- | --- | --- | --- | --- | --- | --- | ---
+2126 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | gene_534aa489_677aa | 1e+02 | 22220 | 20190 | 31515 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | 1
+2127 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | gene_0476f716_627aa | 1e+02 | 16501 | 14621 | 31515 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | 1
+2128 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | gene_c435bcdb_475aa | 93 | 18598 | 20022 | 31515 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | 1
+2129 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | gene_5faa9628_467aa | 1e+02 | 23588 | 24988 | 31515 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | 1
+2130 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | gene_bf5e732b_418aa | 1e+02 | 25005 | 26258 | 31515 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | 1
+2131 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | gene_2632a2fa_422aa | 1e+02 | 5344 | 4079 | 31515 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | 1
+2133 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | gene_5b1f5a24_414aa | 1e+02 | 17017 | 18258 | 31515 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | 1
+2134 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | gene_8cd358e9_411aa | 1e+02 | 28314 | 27082 | 31515 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | 1
+2135 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | gene_96932e78_362aa | 1e+02 | 3119 | 2034 | 31515 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | 1
+2136 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | gene_8b2599b7_284aa | 1e+02 | 7014 | 6163 | 31515 | ERR1203923__GENE__k99_100__flag=1__multi=77.0000__len=31515 | 1
+
+### Containment (`/genomes/cags/containment`)
+
+Describes the degree of overlap between CAG assignment of genes and the alignment
+of those genes against each genome.
+
+genome | CAG | n_genes | containment | genome_prop | genome_bases | cag_prop
+--- | --- | --- | --- | --- | --- | ---
+ERR1204060__GENE__k99_100__flag=1__multi=90.0000__len=44225 | 8 | 11 | 0.67 | 0.67 | 29631 | 0.004
+ERR1204060__GENE__k99_102__flag=1__multi=84.0000__len=50383 | 8 | 50 | 0.9 | 0.9 | 45415 | 0.018
+ERR1204060__GENE__k99_102__flag=1__multi=84.0000__len=50383 | 1 | 1 | 0.032 | 0.032 | 1602 | 0.00025
+ERR1204060__GENE__k99_103__flag=1__multi=73.0000__len=25356 | 8 | 25 | 0.8 | 0.8 | 20211 | 0.009
+ERR1204060__GENE__k99_108__flag=1__multi=76.0000__len=39999 | 8 | 43 | 0.8 | 0.8 | 31905 | 0.016
+ERR1204060__GENE__k99_108__flag=1__multi=76.0000__len=39999 | 7 | 1 | 0.043 | 0.043 | 1704 | 0.00034
+ERR1204060__GENE__k99_109__flag=1__multi=72.0000__len=19678 | 8 | 22 | 0.82 | 0.82 | 16131 | 0.008
+ERR1204060__GENE__k99_109__flag=1__multi=72.0000__len=19678 | 0 | 1 | 0.061 | 0.061 | 1191 | 0.00024
+ERR1204060__GENE__k99_109__flag=1__multi=72.0000__len=19678 | 4 | 1 | 0.061 | 0.061 | 1191 | 0.00029
+ERR1204060__GENE__k99_110__flag=1__multi=69.0000__len=59237 | 8 | 51 | 0.85 | 0.85 | 50276 | 0.018
+
