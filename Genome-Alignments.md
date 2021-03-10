@@ -133,3 +133,35 @@ ERR1204060__GENE__k99_109__flag=1__multi=72.0000__len=19678 | 0 | 1 | 0.061 | 0.
 ERR1204060__GENE__k99_109__flag=1__multi=72.0000__len=19678 | 4 | 1 | 0.061 | 0.061 | 1191 | 0.00029
 ERR1204060__GENE__k99_110__flag=1__multi=69.0000__len=59237 | 8 | 51 | 0.85 | 0.85 | 50276 | 0.018
 
+### Genome Annotations (`/genomes/annotations/<GENOME ID>`)
+
+contig | type | start | end | orientation | annotation
+--- | --- | --- | --- | --- | ---
+NC_012781.1 | gene | 1 | 1362 | + | ID=gene-EUBREC_RS00010;Name=dnaA;gbkey=Gene;gene=dnaA;gene_biotype=protein_coding;locus_tag=EUBREC_RS00010;old_locus_tag=EUBREC_0001
+NC_012781.1 | CDS | 1 | 1362 | + | ID=cds-WP_012740936.1;Parent=gene-EUBREC_RS00010;Dbxref=Genbank:WP_012740936.1;Name=WP_012740936.1;gbkey=CDS;gene=dnaA;inference=COORDINATES: similar to AA sequence:RefSeq:WP_012740936.1;locus_tag=EUBREC_RS00010;product=chromosomal replication initiator protein DnaA;protein_id=WP_012740936.1;transl_table=11
+NC_012781.1 | gene | 1648 | 2760 | + | ID=gene-EUBREC_RS00015;Name=EUBREC_RS00015;gbkey=Gene;gene_biotype=protein_coding;locus_tag=EUBREC_RS00015;old_locus_tag=EUBREC_0002
+NC_012781.1 | CDS | 1648 | 2760 | + | ID=cds-WP_012740937.1;Parent=gene-EUBREC_RS00015;Dbxref=Genbank:WP_012740937.1;Name=WP_012740937.1;gbkey=CDS;inference=COORDINATES: similar to AA sequence:RefSeq:WP_015517736.1;locus_tag=EUBREC_RS00015;product=DNA polymerase III subunit beta;protein_id=WP_012740937.1;transl_table=11
+NC_012781.1 | gene | 2769 | 2984 | + | ID=gene-EUBREC_RS00020;Name=EUBREC_RS00020;gbkey=Gene;gene_biotype=protein_coding;locus_tag=EUBREC_RS00020;old_locus_tag=EUBREC_0003
+NC_012781.1 | CDS | 2769 | 2984 | + | ID=cds-WP_012740938.1;Parent=gene-EUBREC_RS00020;Dbxref=Genbank:WP_012740938.1;Name=WP_012740938.1;gbkey=CDS;inference=COORDINATES: similar to AA sequence:RefSeq:WP_012740938.1;locus_tag=EUBREC_RS00020;product=RNA-binding S4 domain-containing protein;protein_id=WP_012740938.1;transl_table=11
+NC_012781.1 | gene | 2984 | 4072 | + | ID=gene-EUBREC_RS00025;Name=recF;gbkey=Gene;gene=recF;gene_biotype=protein_coding;locus_tag=EUBREC_RS00025;old_locus_tag=EUBREC_0004
+NC_012781.1 | CDS | 2984 | 4072 | + | ID=cds-WP_012740939.1;Parent=gene-EUBREC_RS00025;Dbxref=Genbank:WP_012740939.1;Name=WP_012740939.1;gbkey=CDS;gene=recF;inference=COORDINATES: similar to AA sequence:RefSeq:WP_012740939.1;locus_tag=EUBREC_RS00025;product=DNA replication/repair protein RecF;protein_id=WP_012740939.1;transl_table=11
+NC_012781.1 | gene | 4065 | 6002 | + | ID=gene-EUBREC_RS00030;Name=gyrB;gbkey=Gene;gene=gyrB;gene_biotype=protein_coding;locus_tag=EUBREC_RS00030;old_locus_tag=EUBREC_0005
+NC_012781.1 | CDS | 4065 | 6002 | + | ID=cds-WP_012740940.1;Parent=gene-EUBREC_RS00030;Dbxref=Genbank:WP_012740940.1;Name=WP_012740940.1;gbkey=CDS;gene=gyrB;inference=COORDINATES: similar to AA sequence:RefSeq:WP_006857737.1;locus_tag=EUBREC_RS00030;product=DNA topoisomerase (ATP-hydrolyzing) subunit B;protein_id=WP_012740940.1;transl_table=11
+
+### Abundances (`/genome/abund/raw/<SPECIMEN>`)
+
+Abundance of each genome in a given specimen
+
+abund | acc
+--- | ---
+0 | ERR1204060__GENE__k99_100__flag=1__multi=90.0000__len=44225
+1.7e-05 | ERR1204060__GENE__k99_102__flag=1__multi=84.0000__len=50383
+0 | ERR1204060__GENE__k99_103__flag=1__multi=73.0000__len=25356
+5.1e-05 | ERR1204060__GENE__k99_108__flag=1__multi=76.0000__len=39999
+0 | ERR1204060__GENE__k99_109__flag=1__multi=72.0000__len=19678
+0 | ERR1204060__GENE__k99_110__flag=1__multi=69.0000__len=59237
+0 | ERR1204060__GENE__k99_112__flag=1__multi=80.0000__len=17323
+8.3e-05 | ERR1204060__GENE__k99_113__flag=1__multi=93.0000__len=37406
+0.00013 | ERR1204060__GENE__k99_114__flag=1__multi=74.0000__len=73606
+0 | ERR1204060__GENE__k99_115__flag=1__multi=61.0000__len=20828
+
