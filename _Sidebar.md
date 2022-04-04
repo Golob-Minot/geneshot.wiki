@@ -21,6 +21,7 @@
      - [Download FASTQ from SRA](download-from-SRA)
      - [Summarizing genes with a single annotated function](Summarizing-genes-by-functional-annotation)
      - [Extracting the gene annotation table](extracting-the-gene-annotation-table)
+     - [Extracting the abundances for a single gene](Extracting-the-abundances-for-a-single-gene)
  - Concepts:
      - [What is a gene?](what-is-a-gene%3F)
      - [Notes on metadata formatting](Notes-on-Metadata)
