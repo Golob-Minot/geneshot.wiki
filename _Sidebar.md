@@ -20,6 +20,7 @@
  - Helpful Scripts:
      - [Download FASTQ from SRA](download-from-SRA)
      - [Summarizing genes with a single annotated function](Summarizing-genes-by-functional-annotation)
+     - [Extracting the gene annotation table](extracting-the-gene-annotation-table)
  - Concepts:
      - [What is a gene?](what-is-a-gene%3F)
      - [Notes on metadata formatting](Notes-on-Metadata)
